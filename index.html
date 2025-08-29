@@ -1,0 +1,904 @@
+<!doctype html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Arrays in PHP</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success { color: #1e8e3e; }
+    .error { color: red; }
+    #done, #arrow-back { display: none !important; }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" gaid=""></google-codelab-analytics>
+  <google-codelab codelab-gaid="" codelab-ga4id="" id="php-arrays-codelab" title="Arrays in PHP" environment="web" feedback-link="https://github.com/your-repo">
+    
+    <google-codelab-step label="Overview" duration="3">
+      <p>Welcome to the world of PHP arrays! Arrays are one of the most powerful and versatile data structures in PHP. They allow you to store, organize, and manipulate collections of data efficiently.</p>
+      
+      <p>In this codelab, you'll learn everything you need to know about arrays in PHP, from basic creation to advanced manipulation techniques, all with real-world examples.</p>
+      
+      <p><strong>What you'll learn:</strong></p>
+      <ul>
+        <li>Understanding what arrays are and why we need them</li>
+        <li>Creating and working with indexed arrays</li>
+        <li>Using associative arrays for key-value pairs</li>
+        <li>Multidimensional arrays for complex data</li>
+        <li>Array functions and manipulation methods</li>
+        <li>Real-world applications and examples</li>
+        <li>Best practices and performance considerations</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="What Are Arrays?" duration="5">
+      <p>Arrays are containers that can hold multiple values of different types. Think of them as organized storage boxes where you can keep related data together.</p>
+      
+      <h2 is-upgraded>Real-World Analogy</h2>
+      <p>Imagine you're organizing a library:</p>
+      <ul>
+        <li><strong>Array</strong> = The entire library building</li>
+        <li><strong>Array elements</strong> = Individual books on the shelves</li>
+        <li><strong>Array keys</strong> = The catalog numbers or shelf positions</li>
+        <li><strong>Array values</strong> = The actual book information</li>
+      </ul>
+      
+      <h2 is-upgraded>Why Do We Need Arrays?</h2>
+      <p>Arrays solve several important problems:</p>
+      <ul>
+        <li><strong>Store multiple values:</strong> Instead of creating 100 variables, use one array</li>
+        <li><strong>Organize related data:</strong> Keep user information, product details, etc. together</li>
+        <li><strong>Loop through data:</strong> Process multiple items with a single loop</li>
+        <li><strong>Pass data around:</strong> Send multiple values to functions easily</li>
+        <li><strong>Build complex structures:</strong> Create nested data organizations</li>
+      </ul>
+      
+      <h2 is-upgraded>Types of Arrays in PHP</h2>
+      <p>PHP supports three main types of arrays:</p>
+      <ul>
+        <li><strong>Indexed Arrays:</strong> Numeric keys (0, 1, 2, 3...)</li>
+        <li><strong>Associative Arrays:</strong> String keys ("name", "age", "city")</li>
+        <li><strong>Multidimensional Arrays:</strong> Arrays within arrays</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Indexed Arrays" duration="6">
+      <p>Indexed arrays use numeric keys starting from 0. They're perfect for storing lists of items where the order matters.</p>
+      
+      <h2 is-upgraded>Creating Indexed Arrays</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Method 1: Array function
+    $colors = array("red", "green", "blue", "yellow");
+    
+    // Method 2: Square bracket syntax (PHP 5.4+)
+    $fruits = ["apple", "banana", "orange", "grape"];
+    
+    // Method 3: Adding elements one by one
+    $numbers = [];
+    $numbers[] = 10;
+    $numbers[] = 20;
+    $numbers[] = 30;
+    
+    // Display arrays
+    echo "Colors: " . implode(", ", $colors) . "&lt;br&gt;";
+    echo "Fruits: " . implode(", ", $fruits) . "&lt;br&gt;";
+    echo "Numbers: " . implode(", ", $numbers) . "&lt;br&gt;";
+?&gt;</code></pre>
+      <h3 is-upgraded>Syntax explanation</h3>
+      <ul>
+        <li><strong>Create:</strong> <code>$a = array(v1, v2);</code> or <code>$a = [v1, v2];</code> (short syntax)</li>
+        <li><strong>Append:</strong> <code>$a[] = $value;</code> adds to the end</li>
+        <li><strong>Join for display (implode):</strong> <code>implode($separator, $array)</code> ➜ returns a string. Example: <code>implode(", ", ["a","b"])</code> becomes <code>"a, b"</code></li>
+        <li><strong>Output:</strong> <code>echo</code> prints strings/values to the response</li>
+      </ul>
+      <h3 is-upgraded>When to use indexed arrays</h3>
+      <ul>
+        <li><strong>Ordered lists:</strong> Item IDs, tags, queue of tasks</li>
+        <li><strong>Process with loops:</strong> Use <code>for</code>/<code>foreach</code> and <code>count()</code></li>
+        <li><strong>Often combined with:</strong> <code>implode()</code> for display, <code>sort()/rsort()</code> to order</li>
+      </ul>
+      <p><strong>Student tip:</strong> Choose indexed arrays when the position matters and you don't need names for each value.</p>
+      
+      <h2 is-upgraded>Accessing Array Elements</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $colors = ["red", "green", "blue", "yellow"];
+    
+    // Access individual elements
+    echo "First color: " . $colors[0] . "&lt;br&gt;";
+    echo "Second color: " . $colors[1] . "&lt;br&gt;";
+    echo "Last color: " . $colors[3] . "&lt;br&gt;";
+    
+    // Get array length
+    $colorCount = count($colors);
+    echo "Total colors: $colorCount&lt;br&gt;";
+    
+    // Access last element dynamically
+    $lastIndex = count($colors) - 1;
+    echo "Last color: " . $colors[$lastIndex] . "&lt;br&gt;";
+    
+    // Change array elements
+    $colors[1] = "emerald";
+    echo "Updated colors: " . implode(", ", $colors) . "&lt;br&gt;";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>Why this matters</h3>
+      <ul>
+        <li><strong>Indexing:</strong> Use <code>$arr[$i]</code> when you know the position</li>
+        <li><strong>Length-aware:</strong> Always prefer <code>count($arr)</code> instead of hard-coded numbers</li>
+        <li><strong>Last item:</strong> Compute it with <code>$arr[count($arr)-1]</code> for safety</li>
+      </ul>
+      
+      <h2 is-upgraded>Real-World Example: Shopping Cart</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Shopping cart items
+    $cartItems = ["Laptop", "Mouse", "Keyboard", "Monitor"];
+    $itemPrices = [999.99, 25.50, 75.00, 299.99];
+    
+    echo "&lt;h3&gt;Shopping Cart&lt;/h3&gt;";
+    echo "&lt;table border='1' style='border-collapse: collapse; width: 300px;'&gt;";
+    echo "&lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;";
+    
+    $total = 0;
+    for ($i = 0; $i &lt; count($cartItems); $i++) {
+        echo "&lt;tr&gt;";
+        echo "&lt;td&gt;" . $cartItems[$i] . "&lt;/td&gt;";
+        echo "&lt;td&gt;$" . number_format($itemPrices[$i], 2) . "&lt;/td&gt;";
+        echo "&lt;/tr&gt;";
+        
+        $total += $itemPrices[$i];
+    }
+    
+    echo "&lt;tr style='font-weight: bold;'&gt;";
+    echo "&lt;td&gt;Total&lt;/td&gt;";
+    echo "&lt;td&gt;$" . number_format($total, 2) . "&lt;/td&gt;";
+    echo "&lt;/tr&gt;";
+    echo "&lt;/table&gt;";
+    
+    // Add new item
+    $cartItems[] = "Headphones";
+    $itemPrices[] = 89.99;
+    
+    echo "&lt;br&gt;After adding headphones: " . implode(", ", $cartItems);
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>How to think about this example</h3>
+      <ul>
+        <li><strong>Parallel arrays:</strong> <code>$cartItems</code> and <code>$itemPrices</code> share the same index for the same product</li>
+        <li><strong>Totals:</strong> Sum prices in a loop; use <code>number_format()</code> for display</li>
+        <li><strong>Extend:</strong> Add items with <code>$arr[] = $value</code>; both arrays must be updated</li>
+      </ul>
+      <p><strong>Student tip:</strong> Later, replace parallel arrays with an array of objects/maps for safer coupling.</p>
+    </google-codelab-step>
+
+    <google-codelab-step label="Associative Arrays" duration="6">
+      <p>Associative arrays use string keys instead of numeric ones. They're perfect for storing related data where each piece has a specific name.</p>
+      
+      <h2 is-upgraded>Creating Associative Arrays</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Method 1: Array function with key-value pairs
+    $person = array(
+        "name" => "John Doe",
+        "age" => 30,
+        "city" => "New York",
+        "occupation" => "Developer"
+    );
+    
+    // Method 2: Square bracket syntax
+    $product = [
+        "id" => 1001,
+        "name" => "Gaming Laptop",
+        "price" => 1299.99,
+        "category" => "Electronics",
+        "inStock" => true
+    ];
+    
+    // Method 3: Adding elements one by one
+    $user = [];
+    $user["username"] = "john_doe";
+    $user["email"] = "john@example.com";
+    $user["role"] = "admin";
+    
+    // Display arrays
+    echo "Person: " . $person["name"] . " is a " . $person["occupation"] . "&lt;br&gt;";
+    echo "Product: " . $product["name"] . " costs $" . $product["price"] . "&lt;br&gt;";
+    echo "User: " . $user["username"] . " has role " . $user["role"] . "&lt;br&gt;";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>When to use associative arrays</h3>
+      <ul>
+        <li><strong>Records:</strong> One object/thing with named fields (user, product, config)</li>
+        <li><strong>Lookups:</strong> Fast access by key, e.g., <code>$user['email']</code></li>
+        <li><strong>Combine with:</strong> <code>isset()</code>, <code>array_key_exists()</code>, <code>array_merge()</code></li>
+      </ul>
+      
+      <h2 is-upgraded>Working with Associative Arrays</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $student = [
+        "name" => "Alice Johnson",
+        "grade" => "A",
+        "subjects" => ["Math", "Science", "English"],
+        "gpa" => 3.8
+    ];
+    
+    // Access values
+    echo "Student: " . $student["name"] . "&lt;br&gt;";
+    echo "Grade: " . $student["grade"] . "&lt;br&gt;";
+    echo "GPA: " . $student["gpa"] . "&lt;br&gt;";
+    
+    // Check if key exists
+    if (isset($student["grade"])) {
+        echo "Grade is set: " . $student["grade"] . "&lt;br&gt;";
+    }
+    
+    if (array_key_exists("subjects", $student)) {
+        echo "Subjects: " . implode(", ", $student["subjects"]) . "&lt;br&gt;";
+    }
+    
+    // Add new key-value pair
+    $student["graduationYear"] = 2024;
+    echo "Graduation Year: " . $student["graduationYear"] . "&lt;br&gt;";
+    
+    // Remove a key
+    unset($student["gpa"]);
+    echo "After removing GPA, keys: " . implode(", ", array_keys($student)) . "&lt;br&gt;";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>Why this matters</h3>
+      <ul>
+        <li><strong>Safety:</strong> Use <code>isset()</code>/<code>array_key_exists()</code> before accessing keys</li>
+        <li><strong>Evolving data:</strong> Easily add/remove fields as requirements grow</li>
+        <li><strong>Nesting:</strong> Values can be arrays (e.g., <code>subjects</code>) to represent richer data</li>
+      </ul>
+      
+      <h2 is-upgraded>Real-World Example: User Profile System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // User profile data
+    $userProfile = [
+        "id" => 12345,
+        "username" => "john_doe",
+        "firstName" => "John",
+        "lastName" => "Doe",
+        "email" => "john.doe@example.com",
+        "phone" => "+1-555-123-4567",
+        "dateOfBirth" => "1990-05-15",
+        "address" => [
+            "street" => "123 Main Street",
+            "city" => "New York",
+            "state" => "NY",
+            "zipCode" => "10001",
+            "country" => "USA"
+        ],
+        "preferences" => [
+            "theme" => "dark",
+            "language" => "en",
+            "notifications" => true,
+            "newsletter" => false
+        ],
+        "socialMedia" => [
+            "twitter" => "@johndoe",
+            "linkedin" => "linkedin.com/in/johndoe",
+            "github" => "github.com/johndoe"
+        ]
+    ];
+    
+    echo "&lt;h3&gt;User Profile&lt;/h3&gt;";
+    echo "&lt;div style='border: 1px solid #ddd; padding: 20px; width: 400px;'&gt;";
+    
+    // Basic info
+    echo "&lt;h4&gt;Basic Information&lt;/h4&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt; {$userProfile['firstName']} {$userProfile['lastName']}&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Username:&lt;/strong&gt; {$userProfile['username']}&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Email:&lt;/strong&gt; {$userProfile['email']}&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Phone:&lt;/strong&gt; {$userProfile['phone']}&lt;/p&gt;";
+    
+    // Address
+    echo "&lt;h4&gt;Address&lt;/h4&gt;";
+    $address = $userProfile['address'];
+    echo "&lt;p&gt;{$address['street']}&lt;br&gt;";
+    echo "{$address['city']}, {$address['state']} {$address['zipCode']}&lt;br&gt;";
+    echo "{$address['country']}&lt;/p&gt;";
+    
+    // Preferences
+    echo "&lt;h4&gt;Preferences&lt;/h4&gt;";
+    $prefs = $userProfile['preferences'];
+    echo "&lt;p&gt;&lt;strong&gt;Theme:&lt;/strong&gt; {$prefs['theme']}&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Language:&lt;/strong&gt; {$prefs['language']}&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Notifications:&lt;/strong&gt; " . ($prefs['notifications'] ? "On" : "Off") . "&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Newsletter:&lt;/strong&gt; " . ($prefs['newsletter'] ? "Subscribed" : "Not subscribed") . "&lt;/p&gt;";
+    
+    echo "&lt;/div&gt;";
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>How to think about this example</h3>
+      <ul>
+        <li><strong>Nested objects:</strong> <code>address</code>, <code>preferences</code>, <code>socialMedia</code> are associative sub-arrays</li>
+        <li><strong>Rendering:</strong> Extract sub-arrays to temporary variables for readability</li>
+        <li><strong>Real apps:</strong> This often mirrors JSON from APIs or rows joined from a database</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Multidimensional Arrays" duration="6">
+      <p>Multidimensional arrays are arrays that contain other arrays. They're perfect for representing complex data structures like tables, matrices, or nested information.</p>
+      
+      <h2 is-upgraded>Creating Multidimensional Arrays</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // 2D Array (table-like structure)
+    $students = [
+        ["id" => 1, "name" => "Alice", "grade" => "A", "gpa" => 3.9],
+        ["id" => 2, "name" => "Bob", "grade" => "B", "gpa" => 3.2],
+        ["id" => 3, "name" => "Charlie", "grade" => "A", "gpa" => 3.8],
+        ["id" => 4, "name" => "Diana", "grade" => "C", "gpa" => 2.9]
+    ];
+    
+    // 3D Array (multiple tables)
+    $departments = [
+        "Computer Science" => [
+            "students" => [
+                ["name" => "Alice", "year" => 3],
+                ["name" => "Bob", "year" => 2]
+            ],
+            "courses" => ["Programming", "Data Structures", "Algorithms"]
+        ],
+        "Mathematics" => [
+            "students" => [
+                ["name" => "Charlie", "year" => 4],
+                ["name" => "Diana", "year" => 1]
+            ],
+            "courses" => ["Calculus", "Linear Algebra", "Statistics"]
+        ]
+    ];
+    
+    echo "&lt;h3&gt;Student Records&lt;/h3&gt;";
+    echo "&lt;table border='1' style='border-collapse: collapse;'&gt;";
+    echo "&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;th&gt;GPA&lt;/th&gt;&lt;/tr&gt;";
+    
+    foreach ($students as $student) {
+        echo "&lt;tr&gt;";
+        echo "&lt;td&gt;{$student['id']}&lt;/td&gt;";
+        echo "&lt;td&gt;{$student['name']}&lt;/td&gt;";
+        echo "&lt;td&gt;{$student['grade']}&lt;/td&gt;";
+        echo "&lt;td&gt;{$student['gpa']}&lt;/td&gt;";
+        echo "&lt;/tr&gt;";
+    }
+    
+    echo "&lt;/table&gt;";
+?&gt;</code></pre>
+      <h3 is-upgraded>Syntax explanation</h3>
+      <ul>
+        <li><strong>count(array):</strong> returns number of elements</li>
+        <li><strong>in_array(needle, haystack):</strong> true if value exists</li>
+        <li><strong>array_search(needle, haystack):</strong> index/key of first match or <code>false</code></li>
+        <li><strong>sort()/rsort():</strong> sort values and reindex; use <code>asort()/arsort()</code> to keep keys</li>
+        <li><strong>array_push(array, ...vals)/array_pop(array):</strong> push to end / pop last</li>
+        <li><strong>array_merge(a, b):</strong> returns a new combined array</li>
+        <li><strong>array_slice(array, offset, length):</strong> non-destructive subarray</li>
+        <li><strong>implode(sep, array):</strong> join values into one string for display</li>
+      </ul>
+      <h3 is-upgraded>When to use multidimensional arrays</h3>
+      <ul>
+        <li><strong>Tables:</strong> Lists of similar records (rows)</li>
+        <li><strong>Groups:</strong> Categories with their own items</li>
+        <li><strong>Often combined with:</strong> <code>array_column()</code>, <code>usort()</code>, <code>array_filter()</code></li>
+      </ul>
+      
+      <h2 is-upgraded>Real-World Example: E-commerce Product Catalog</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Product catalog with categories and products
+    $productCatalog = [
+        "Electronics" => [
+            "description" => "Latest gadgets and electronic devices",
+            "products" => [
+                [
+                    "id" => "E001",
+                    "name" => "Gaming Laptop",
+                    "price" => 1299.99,
+                    "brand" => "TechPro",
+                    "specs" => [
+                        "processor" => "Intel i7",
+                        "ram" => "16GB",
+                        "storage" => "512GB SSD",
+                        "graphics" => "RTX 3060"
+                    ],
+                    "inStock" => true,
+                    "rating" => 4.5
+                ],
+                [
+                    "id" => "E002",
+                    "name" => "Wireless Headphones",
+                    "price" => 89.99,
+                    "brand" => "SoundMax",
+                    "specs" => [
+                        "type" => "Over-ear",
+                        "battery" => "20 hours",
+                        "connectivity" => "Bluetooth 5.0",
+                        "noise_cancellation" => true
+                    ],
+                    "inStock" => true,
+                    "rating" => 4.2
+                ]
+            ]
+        ],
+        "Home & Garden" => [
+            "description" => "Everything for your home and garden",
+            "products" => [
+                [
+                    "id" => "H001",
+                    "name" => "Coffee Maker",
+                    "price" => 45.99,
+                    "brand" => "BrewMaster",
+                    "specs" => [
+                        "capacity" => "12 cups",
+                        "timer" => true,
+                        "auto_shutoff" => true,
+                        "warranty" => "2 years"
+                    ],
+                    "inStock" => false,
+                    "rating" => 4.0
+                ]
+            ]
+        ]
+    ];
+    
+    echo "&lt;h3&gt;Product Catalog&lt;/h3&gt;";
+    
+    foreach ($productCatalog as $category => $categoryData) {
+        echo "&lt;div style='border: 2px solid #007cba; margin: 20px 0; padding: 15px;'&gt;";
+        echo "&lt;h4 style='color: #007cba;'&gt;$category&lt;/h4&gt;";
+        echo "&lt;p&gt;{$categoryData['description']}&lt;/p&gt;";
+        
+        foreach ($categoryData['products'] as $product) {
+            echo "&lt;div style='border: 1px solid #ddd; margin: 10px 0; padding: 10px;'&gt;";
+            echo "&lt;h5&gt;{$product['name']} - {$product['brand']}&lt;/h5&gt;";
+            echo "&lt;p&gt;&lt;strong&gt;Price:&lt;/strong&gt; $" . number_format($product['price'], 2) . "&lt;/p&gt;";
+            echo "&lt;p&gt;&lt;strong&gt;Stock:&lt;/strong&gt; " . ($product['inStock'] ? "✅ In Stock" : "❌ Out of Stock") . "&lt;/p&gt;";
+            echo "&lt;p&gt;&lt;strong&gt;Rating:&lt;/strong&gt; " . str_repeat("⭐", round($product['rating'])) . " ({$product['rating']}/5)&lt;/p&gt;";
+            
+            echo "&lt;p&gt;&lt;strong&gt;Specifications:&lt;/strong&gt;&lt;/p&gt;";
+            echo "&lt;ul&gt;";
+            foreach ($product['specs'] as $spec => $value) {
+                $displayValue = is_bool($value) ? ($value ? "Yes" : "No") : $value;
+                echo "&lt;li&gt;" . ucfirst(str_replace('_', ' ', $spec)) . ": $displayValue&lt;/li&gt;";
+            }
+            echo "&lt;/ul&gt;";
+            echo "&lt;/div&gt;";
+        }
+        
+        echo "&lt;/div&gt;";
+    }
+?&gt;</code></pre>
+      
+      <h3 is-upgraded>Why this matters</h3>
+      <ul>
+        <li><strong>Complex nesting:</strong> Category ➜ products ➜ specs</li>
+        <li><strong>Display logic:</strong> Convert booleans to human-friendly text (Yes/No)</li>
+        <li><strong>Extensible:</strong> Easy to add new fields like <code>discount</code> or <code>images</code> later</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Array Functions" duration="6">
+      <p>PHP provides many built-in functions to work with arrays. These functions make it easy to manipulate, search, sort, and transform array data.</p>
+      
+      <h2 is-upgraded>Common Array Functions</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    $fruits = ["apple", "banana", "orange", "grape", "kiwi"];
+    $numbers = [3, 1, 4, 1, 5, 9, 2, 6];
+    
+    echo "&lt;h3&gt;Array Functions Demo&lt;/h3&gt;";
+    
+    // Count elements
+    echo "&lt;p&gt;Fruits count: " . count($fruits) . "&lt;/p&gt;";
+    
+    // Check if value exists
+    if (in_array("banana", $fruits)) {
+        echo "&lt;p&gt;✅ Banana is in the fruits array&lt;/p&gt;";
+    }
+    
+    // Search for key
+    $bananaKey = array_search("banana", $fruits);
+    echo "&lt;p&gt;Banana is at index: $bananaKey&lt;/p&gt;";
+    
+    // Sort arrays
+    sort($fruits);
+    echo "&lt;p&gt;Sorted fruits: " . implode(", ", $fruits) . "&lt;/p&gt;";
+    
+    rsort($numbers);
+    echo "&lt;p&gt;Reverse sorted numbers: " . implode(", ", $numbers) . "&lt;/p&gt;";
+    
+    // Array manipulation
+    array_push($fruits, "mango");
+    echo "&lt;p&gt;After adding mango: " . implode(", ", $fruits) . "&lt;/p&gt;";
+    
+    $lastFruit = array_pop($fruits);
+    echo "&lt;p&gt;Removed: $lastFruit&lt;/p&gt;";
+    echo "&lt;p&gt;Remaining fruits: " . implode(", ", $fruits) . "&lt;/p&gt;";
+    
+    // Array merging
+    $vegetables = ["carrot", "broccoli", "spinach"];
+    $food = array_merge($fruits, $vegetables);
+    echo "&lt;p&gt;Combined food: " . implode(", ", $food) . "&lt;/p&gt;";
+    
+    // Array slicing
+    $firstThree = array_slice($food, 0, 3);
+    echo "&lt;p&gt;First three items: " . implode(", ", $firstThree) . "&lt;/p&gt;";
+?&gt;</code></pre>
+      <h3 is-upgraded>Functions you will combine often</h3>
+      <ul>
+        <li><strong>Find:</strong> <code>in_array()</code>, <code>array_search()</code>, <code>array_key_exists()</code></li>
+        <li><strong>Transform:</strong> <code>array_map()</code>, <code>array_filter()</code>, <code>array_reduce()</code></li>
+        <li><strong>Reshape:</strong> <code>array_column()</code>, <code>array_slice()/splice()</code>, <code>array_chunk()</code></li>
+        <li><strong>Sort:</strong> <code>asort()/ksort()/usort()</code> depending on whether you sort by value, key, or custom</li>
+      </ul>
+      
+      <h2 is-upgraded>Real-World Example: Data Processing System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Sales data for the week
+    $weeklySales = [
+        ["day" => "Monday", "sales" => 1250, "customers" => 45],
+        ["day" => "Tuesday", "sales" => 980, "customers" => 32],
+        ["day" => "Wednesday", "sales" => 1450, "customers" => 58],
+        ["day" => "Thursday", "sales" => 1120, "customers" => 41],
+        ["day" => "Friday", "sales" => 1890, "customers" => 67],
+        ["day" => "Saturday", "sales" => 2100, "customers" => 89],
+        ["day" => "Sunday", "sales" => 950, "customers" => 28]
+    ];
+    
+    echo "&lt;h3&gt;Weekly Sales Report&lt;/h3&gt;";
+    
+    // Calculate totals
+    $totalSales = array_sum(array_column($weeklySales, 'sales'));
+    $totalCustomers = array_sum(array_column($weeklySales, 'customers'));
+    $averageSales = $totalSales / count($weeklySales);
+    $averageCustomers = $totalCustomers / count($weeklySales);
+    
+    echo "&lt;p&gt;&lt;strong&gt;Total Sales:&lt;/strong&gt; $" . number_format($totalSales, 2) . "&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Total Customers:&lt;/strong&gt; $totalCustomers&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Average Daily Sales:&lt;/strong&gt; $" . number_format($averageSales, 2) . "&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Average Daily Customers:&lt;/strong&gt; " . round($averageCustomers) . "&lt;/p&gt;";
+    
+    // Find best and worst days
+    $salesData = array_column($weeklySales, 'sales');
+    $maxSales = max($salesData);
+    $minSales = min($salesData);
+    
+    $bestDay = array_search($maxSales, $salesData);
+    $worstDay = array_search($minSales, $salesData);
+    
+    echo "&lt;p&gt;&lt;strong&gt;Best Day:&lt;/strong&gt; {$weeklySales[$bestDay]['day']} - $" . number_format($maxSales, 2) . "&lt;/p&gt;";
+    echo "&lt;p&gt;&lt;strong&gt;Worst Day:&lt;/strong&gt; {$weeklySales[$worstDay]['day']} - $" . number_format($minSales, 2) . "&lt;/p&gt;";
+    
+    // Sort by sales (descending)
+    usort($weeklySales, function($a, $b) {
+        return $b['sales'] - $a['sales'];
+    });
+    
+    echo "&lt;h4&gt;Days Ranked by Sales&lt;/h4&gt;";
+    echo "&lt;table border='1' style='border-collapse: collapse; width: 400px;'&gt;";
+    echo "&lt;tr&gt;&lt;th&gt;Rank&lt;/th&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Sales&lt;/th&gt;&lt;th&gt;Customers&lt;/th&gt;&lt;/tr&gt;";
+    
+    foreach ($weeklySales as $index => $day) {
+        $rank = $index + 1;
+        echo "&lt;tr&gt;";
+        echo "&lt;td&gt;$rank&lt;/td&gt;";
+        echo "&lt;td&gt;{$day['day']}&lt;/td&gt;";
+        echo "&lt;td&gt;$" . number_format($day['sales'], 2) . "&lt;/td&gt;";
+        echo "&lt;td&gt;{$day['customers']}&lt;/td&gt;";
+        echo "&lt;/tr&gt;";
+    }
+    
+    echo "&lt;/table&gt;";
+    
+    // Filter high-performing days
+    $highPerformanceDays = array_filter($weeklySales, function($day) use ($averageSales) {
+        return $day['sales'] > $averageSales;
+    });
+    
+    echo "&lt;h4&gt;High-Performance Days (Above Average)&lt;/h4&gt;";
+    foreach ($highPerformanceDays as $day) {
+        echo "&lt;p&gt;✅ {$day['day']}: $" . number_format($day['sales'], 2) . "&lt;/p&gt;";
+    }
+?&gt;</code></pre>
+      <h3 is-upgraded>How to think about this example</h3>
+      <ul>
+        <li><strong>Aggregation:</strong> <code>array_sum()</code> + <code>array_column()</code> for totals</li>
+        <li><strong>Ranking:</strong> <code>usort()</code> with a custom comparator</li>
+        <li><strong>Filtering:</strong> <code>array_filter()</code> for above-average days</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Real-World Applications" duration="8">
+      <p>Now let's see how arrays are used in real-world scenarios!</p>
+      
+      <h2 is-upgraded>Example 1: Content Management System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // CMS content structure
+    $cmsContent = [
+        "pages" => [
+            "home" => [
+                "title" => "Welcome to Our Website",
+                "content" => "This is the main page content...",
+                "meta" => [
+                    "description" => "Welcome to our amazing website",
+                    "keywords" => "welcome, home, main",
+                    "author" => "Web Team"
+                ],
+                "published" => "2024-01-27",
+                "status" => "published"
+            ],
+            "about" => [
+                "title" => "About Us",
+                "content" => "Learn more about our company...",
+                "meta" => [
+                    "description" => "About our company and mission",
+                    "keywords" => "about, company, mission",
+                    "author" => "Marketing Team"
+                ],
+                "published" => "2024-01-20",
+                "status" => "published"
+            ],
+            "contact" => [
+                "title" => "Contact Us",
+                "content" => "Get in touch with us...",
+                "meta" => [
+                    "description" => "Contact information and form",
+                    "keywords" => "contact, support, help",
+                    "author" => "Support Team"
+                ],
+                "published" => "2024-01-15",
+                "status" => "draft"
+            ]
+        ],
+        "navigation" => [
+            "main" => [
+                ["label" => "Home", "url" => "/", "active" => true],
+                ["label" => "About", "url" => "/about", "active" => false],
+                ["label" => "Services", "url" => "/services", "active" => false],
+                ["label" => "Contact", "url" => "/contact", "active" => false]
+            ],
+            "footer" => [
+                ["label" => "Privacy Policy", "url" => "/privacy"],
+                ["label" => "Terms of Service", "url" => "/terms"],
+                ["label" => "Sitemap", "url" => "/sitemap"]
+            ]
+        ]
+    ];
+    
+    echo "&lt;h3&gt;Content Management System&lt;/h3&gt;";
+    
+    // Display navigation
+    echo "&lt;h4&gt;Main Navigation&lt;/h4&gt;";
+    echo "&lt;nav style='background: #f0f0f0; padding: 10px;'&gt;";
+    foreach ($cmsContent['navigation']['main'] as $item) {
+        $activeClass = $item['active'] ? ' style="color: #007cba; font-weight: bold;"' : '';
+        echo "&lt;a href='{$item['url']}'{$activeClass}&gt;{$item['label']}&lt;/a&gt; ";
+    }
+    echo "&lt;/nav&gt;";
+    
+    // Display pages
+    echo "&lt;h4&gt;Page Management&lt;/h4&gt;";
+    foreach ($cmsContent['pages'] as $slug => $page) {
+        $statusColor = $page['status'] === 'published' ? 'green' : 'orange';
+        echo "&lt;div style='border: 1px solid #ddd; margin: 10px 0; padding: 15px;'&gt;";
+        echo "&lt;h5&gt;{$page['title']}&lt;/h5&gt;";
+        echo "&lt;p&gt;&lt;strong&gt;Slug:&lt;/strong&gt; $slug&lt;/p&gt;";
+        echo "&lt;p&gt;&lt;strong&gt;Status:&lt;/strong&gt; &lt;span style='color: $statusColor;'&gt;{$page['status']}&lt;/span&gt;&lt;/p&gt;";
+        echo "&lt;p&gt;&lt;strong&gt;Published:&lt;/strong&gt; {$page['published']}&lt;/p&gt;";
+        echo "&lt;p&gt;&lt;strong&gt;Author:&lt;/strong&gt; {$page['meta']['author']}&lt;/p&gt;";
+        echo "&lt;p&gt;&lt;strong&gt;Description:&lt;/strong&gt; {$page['meta']['description']}&lt;/p&gt;";
+        echo "&lt;/div&gt;";
+    }
+    
+    // Generate sitemap
+    echo "&lt;h4&gt;Sitemap&lt;/h4&gt;";
+    echo "&lt;ul&gt;";
+    foreach ($cmsContent['pages'] as $slug => $page) {
+        if ($page['status'] === 'published') {
+            echo "&lt;li&gt;&lt;a href='/$slug'&gt;{$page['title']}&lt;/a&gt; - {$page['published']}&lt;/li&gt;";
+        }
+    }
+    echo "&lt;/ul&gt;";
+?&gt;</code></pre>
+      <h3 is-upgraded>Why this matters</h3>
+      <ul>
+        <li><strong>Two collections:</strong> Navigation links and pages, each a structured array</li>
+        <li><strong>Status-aware UI:</strong> Use status to style (published vs draft)</li>
+        <li><strong>Derivatives:</strong> Generate a sitemap by filtering and mapping pages</li>
+      </ul>
+      <h3 is-upgraded>Syntax explanation</h3>
+      <ul>
+        <li><strong>foreach ($arr as $item):</strong> iterate arrays of records (associative arrays)</li>
+        <li><strong>Ternary:</strong> <code>$activeClass = $item['active'] ? ' style="..."' : '';</code> picks a string based on a boolean</li>
+        <li><strong>Nested access:</strong> <code>$page['meta']['author']</code> reads a field inside a nested associative array</li>
+        <li><strong>Filtering by condition:</strong> <code>if ($page['status'] === 'published') { ... }</code> keeps only published pages</li>
+        <li><strong>Interpolation with array indexes:</strong> <code>"{$item['url']}"</code> safely embeds array values in strings</li>
+      </ul>
+      
+      <h2 is-upgraded>Example 2: Restaurant Menu System</h2>
+      <pre><code language="language-php" class="language-php">&lt;?php
+    // Restaurant menu with categories and items
+    $restaurantMenu = [
+        "appetizers" => [
+            "name" => "Appetizers",
+            "description" => "Start your meal with our delicious appetizers",
+            "items" => [
+                [
+                    "id" => "A001",
+                    "name" => "Bruschetta",
+                    "description" => "Toasted bread topped with tomatoes, garlic, and basil",
+                    "price" => 8.99,
+                    "vegetarian" => true,
+                    "spicy" => false,
+                    "popular" => true
+                ],
+                [
+                    "id" => "A002",
+                    "name" => "Buffalo Wings",
+                    "description" => "Crispy chicken wings with spicy buffalo sauce",
+                    "price" => 12.99,
+                    "vegetarian" => false,
+                    "spicy" => true,
+                    "popular" => true
+                ]
+            ]
+        ],
+        "main_courses" => [
+            "name" => "Main Courses",
+            "description" => "Our signature dishes prepared with fresh ingredients",
+            "items" => [
+                [
+                    "id" => "M001",
+                    "name" => "Grilled Salmon",
+                    "description" => "Fresh Atlantic salmon with seasonal vegetables",
+                    "price" => 24.99,
+                    "vegetarian" => false,
+                    "spicy" => false,
+                    "popular" => true,
+                    "allergens" => ["fish"]
+                ],
+                [
+                    "id" => "M002",
+                    "name" => "Vegetarian Pasta",
+                    "description" => "Penne with roasted vegetables and marinara sauce",
+                    "price" => 16.99,
+                    "vegetarian" => true,
+                    "spicy" => false,
+                    "popular" => false,
+                    "allergens" => ["gluten"]
+                ]
+            ]
+        ],
+        "desserts" => [
+            "name" => "Desserts",
+            "description" => "Sweet endings to your perfect meal",
+            "items" => [
+                [
+                    "id" => "D001",
+                    "name" => "Tiramisu",
+                    "description" => "Classic Italian dessert with coffee and mascarpone",
+                    "price" => 9.99,
+                    "vegetarian" => true,
+                    "spicy" => false,
+                    "popular" => true,
+                    "allergens" => ["dairy", "eggs"]
+                ]
+            ]
+        ]
+    ];
+    
+    echo "&lt;h3&gt;Restaurant Menu System&lt;/h3&gt;";
+    
+    // Display menu by category
+    foreach ($restaurantMenu as $categoryKey => $category) {
+        echo "&lt;div style='border: 2px solid #8B4513; margin: 20px 0; padding: 20px; background: #FFF8DC;'&gt;";
+        echo "&lt;h4 style='color: #8B4513;'&gt;{$category['name']}&lt;/h4&gt;";
+        echo "&lt;p style='color: #666;'&gt;{$category['description']}&lt;/p&gt;";
+        
+        foreach ($category['items'] as $item) {
+            $vegetarianIcon = $item['vegetarian'] ? "🌱" : "";
+            $spicyIcon = $item['spicy'] ? "🌶️" : "";
+            $popularIcon = $item['popular'] ? "⭐" : "";
+            
+            echo "&lt;div style='border: 1px solid #DEB887; margin: 15px 0; padding: 15px; background: white;'&gt;";
+            echo "&lt;h5&gt;{$item['name']} $vegetarianIcon $spicyIcon $popularIcon&lt;/h5&gt;";
+            echo "&lt;p&gt;{$item['description']}&lt;/p&gt;";
+            echo "&lt;p&gt;&lt;strong&gt;Price:&lt;/strong&gt; $" . number_format($item['price'], 2) . "&lt;/p&gt;";
+            
+            if (isset($item['allergens'])) {
+                echo "&lt;p&gt;&lt;strong&gt;Allergens:&lt;/strong&gt; " . implode(", ", $item['allergens']) . "&lt;/p&gt;";
+            }
+            
+            echo "&lt;/div&gt;";
+        }
+        
+        echo "&lt;/div&gt;";
+    }
+    
+    // Generate filtered menus
+    echo "&lt;h4&gt;Special Dietary Menus&lt;/h4&gt;";
+    
+    // Vegetarian menu
+    echo "&lt;h5&gt;🌱 Vegetarian Options&lt;/h5&gt;";
+    foreach ($restaurantMenu as $category) {
+        $vegetarianItems = array_filter($category['items'], function($item) {
+            return $item['vegetarian'];
+        });
+        
+        if (!empty($vegetarianItems)) {
+            echo "&lt;p&gt;&lt;strong&gt;{$category['name']}:&lt;/strong&gt;&lt;/p&gt;";
+            foreach ($vegetarianItems as $item) {
+                echo "&lt;span style='margin-right: 15px;'&gt;• {$item['name']} - $" . number_format($item['price'], 2) . "&lt;/span&gt;";
+            }
+            echo "&lt;br&gt;&lt;br&gt;";
+        }
+    }
+    
+    // Popular items
+    echo "&lt;h5&gt;⭐ Popular Items&lt;/h5&gt;";
+    $popularItems = [];
+    foreach ($restaurantMenu as $category) {
+        foreach ($category['items'] as $item) {
+            if ($item['popular']) {
+                $popularItems[] = $item;
+            }
+        }
+    }
+    
+    // Sort popular items by price
+    usort($popularItems, function($a, $b) {
+        return $a['price'] - $b['price'];
+    });
+    
+    foreach ($popularItems as $item) {
+        echo "&lt;p&gt;• {$item['name']} - $" . number_format($item['price'], 2) . "&lt;/p&gt;";
+    }
+?&gt;</code></pre>
+      <h3 is-upgraded>How to think about this example</h3>
+      <ul>
+        <li><strong>Category ➜ items:</strong> Natural fit for multidimensional arrays</li>
+        <li><strong>Feature flags:</strong> <code>vegetarian</code>, <code>spicy</code>, <code>popular</code> drive UI badges and filters</li>
+        <li><strong>Derived lists:</strong> Build vegetarian menu and popular items via <code>array_filter()</code> and <code>usort()</code></li>
+      </ul>
+      <h3 is-upgraded>Syntax explanation</h3>
+      <ul>
+        <li><strong>Nested foreach:</strong> loop categories, then their <code>items</code></li>
+        <li><strong>array_filter($items, fn($i) =&gt; $i['vegetarian']):</strong> returns only vegetarian items</li>
+        <li><strong>usort($popularItems, fn($a,$b) =&gt; $a['price'] - $b['price']):</strong> sorts by a field (ascending)</li>
+        <li><strong>number_format($price, 2):</strong> formats prices to 2 decimals</li>
+        <li><strong>isset($item['allergens']):</strong> check optional key exists; <strong>implode(", ", $item['allergens']):</strong> join list for display</li>
+      </ul>
+    </google-codelab-step>
+
+    <google-codelab-step label="Next Steps" duration="2">
+      <h2 is-upgraded>What you've learned</h2>
+      <p>Congratulations! You've successfully mastered PHP arrays. Here's what you've accomplished:</p>
+      <ul>
+        <li>Understanding what arrays are and why they're essential</li>
+        <li>Creating and working with indexed arrays</li>
+        <li>Using associative arrays for key-value data</li>
+        <li>Building multidimensional arrays for complex structures</li>
+        <li>Mastering array functions and manipulation</li>
+        <li>Applying arrays to real-world scenarios</li>
+        <li>Building practical applications with array data</li>
+      </ul>
+      
+      <h2 is-upgraded>Resources</h2>
+      <ul>
+        <li><a href="https://laracasts.com/series/php-for-beginners-2023-edition/episodes/6" target="_blank">Laracasts PHP for Beginners - Episode 6</a></li>
+        <li><a href="https://www.php.net/manual/en/book.array.php" target="_blank">Official PHP Array Functions Documentation</a></li>
+      </ul>
+      
+      <p><strong>Happy coding with PHP arrays! 🚀✨</strong></p>
+    </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+</body>
+</html>

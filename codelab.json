@@ -1,0 +1,33 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2025-01-27T12:00:00+00:00",
+  "id": "php-arrays-codelab",
+  "duration": 55,
+  "title": "Arrays in PHP",
+  "summary": "Learn how to work with arrays, manipulate data, and build real-world applications using PHP arrays",
+  "source": "php-arrays-codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "codelab",
+    "php",
+    "web-development",
+    "programming"
+  ],
+  "tags": [
+    "php",
+    "arrays",
+    "data-structures",
+    "collections",
+    "web-development",
+    "programming"
+  ],
+  "feedback": "https://github.com/your-repo",
+  "url": "php-arrays-codelab"
+}
+
